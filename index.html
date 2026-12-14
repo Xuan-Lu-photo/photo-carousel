@@ -56,6 +56,15 @@
       z-index: 1;
     }
 
+    .slide-link {
+      display: block;
+      width: 100%;
+      height: 100%;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
     .slide img {
       width: 100%;
       height: 100%;
@@ -204,10 +213,26 @@
     const AUTO_PLAY_MS = 4000; // 自動輪播間隔（毫秒），4000 = 4 秒
 
     const SLIDES = [
-      { src: "photos/01.jpg", caption: "01 — 夏日午後的光影" },
-      { src: "photos/02.jpg", caption: "02 — 雨夜霓虹" },
-      { src: "photos/03.jpg", caption: "03 — Portra 400 的海風" },
-      { src: "photos/04.jpg", caption: "04 — 秋季手沖形象企劃" }
+      {
+        src: "photos/01.jpg",
+        caption: "01 — 夏日午後的光影 ↗",
+        url: "https://lu-xuan-photography.super.site/selected-works/%E5%A4%8F%E6%97%A5%E5%8D%88%E5%BE%8C%E7%9A%84%E5%85%89%E5%BD%B1-%E8%87%AA%E7%84%B6%E5%85%89%E4%BA%BA%E5%83%8F%E7%B3%BB%E5%88%97"
+      },
+      {
+        src: "photos/02.jpg",
+        caption: "02 — 雨夜霓虹 ↗",
+        url: "https://lu-xuan-photography.super.site/selected-works/%E9%9B%A8%E5%A4%9C%E9%9C%93%E8%99%B9-%E5%9F%8E%E5%B8%82%E8%A1%97%E9%A0%AD%E7%B4%80%E5%AF%A6"
+      },
+      {
+        src: "photos/03.jpg",
+        caption: "03 — Portra 400 的海風 ↗",
+        url: "https://lu-xuan-photography.super.site/selected-works/portra-400-%E7%9A%84%E6%B5%B7%E9%A2%A8-135-%E5%BA%95%E7%89%87%E6%97%A5%E8%A8%98"
+      },
+      {
+        src: "photos/04.jpg",
+        caption: "04 — 秋季手沖形象企劃 ↗",
+        url: "https://lu-xuan-photography.super.site/selected-works/%E7%A7%8B%E5%AD%A3%E6%89%8B%E6%B2%96%E5%BD%A2%E8%B1%A1%E4%BC%81%E5%8A%83-%E5%93%81%E7%89%8C%E5%95%86%E6%A5%AD%E6%94%9D%E5%BD%B1"
+      }
     ];
     // =========================================================
 
@@ -225,6 +250,17 @@
         const slide = document.createElement("div");
         slide.className = "slide" + (idx === 0 ? " active" : "");
 
+        const container = item.url ? document.createElement("a") : document.createElement("div");
+        if (item.url) {
+          container.className = "slide-link";
+          container.href = item.url;
+          container.target = "_blank";
+          container.rel = "noopener noreferrer";
+        } else {
+          container.style.width = "100%";
+          container.style.height = "100%";
+        }
+
         const img = document.createElement("img");
         img.src = item.src;
         img.alt = item.caption || `作品 ${idx + 1}`;
@@ -235,18 +271,19 @@
           const ph = document.createElement("div");
           ph.className = "placeholder";
           ph.innerHTML = `<strong>${item.caption || `作品 ${idx + 1}`}</strong><span>請將照片放入 ${item.src}</span>`;
-          slide.appendChild(ph);
+          container.appendChild(ph);
         };
 
-        slide.appendChild(img);
+        container.appendChild(img);
 
         if (item.caption) {
           const cap = document.createElement("div");
           cap.className = "caption";
           cap.textContent = item.caption;
-          slide.appendChild(cap);
+          container.appendChild(cap);
         }
 
+        slide.appendChild(container);
         slidesEl.appendChild(slide);
 
         const dot = document.createElement("button");
